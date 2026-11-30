@@ -1,0 +1,14 @@
+{
+  "name": "Lokalpage bridge",
+  "id": "lokalpage-bridge-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": ["http://localhost:38917"],
+    "reasoning": "로컬 PC의 작업 에이전트와 연결 (localhost 전용)"
+  }
+}

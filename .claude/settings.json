@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./scripts/start.sh:*)",
+      "Bash(./scripts/stop.sh:*)",
+      "Bash(node bridge/layers.js:*)",
+      "Bash(node bridge/sections.js:*)",
+      "Bash(curl -s localhost:38917/health)",
+      "Bash(open output/:*)",
+      "Bash(open \"output/:*)",
+      "Bash(aside:*)",
+      "Bash(ls:*)"
+    ]
+  }
+}

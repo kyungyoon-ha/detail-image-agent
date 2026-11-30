@@ -1,0 +1,5 @@
+output/*
+!output/.gitkeep
+.bridge.log
+.DS_Store
+.claude/settings.local.json

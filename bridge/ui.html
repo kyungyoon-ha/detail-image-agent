@@ -1,0 +1,19 @@
+<div style="font:12px sans-serif;padding:8px"><b>Lokalpage bridge</b><div id="s">연결 대기…</div><div style="color:#888">이 창을 닫지 마세요</div></div>
+<script>
+const B='http://localhost:38917', s=document.getElementById('s');
+async function loop(){
+  try{
+    const r=await fetch(B+'/next');
+    if(r.status===200){ const j=await r.json(); s.textContent='실행 중: '+j.id; parent.postMessage({pluginMessage:{type:'job',id:j.id,code:j.code}},'*'); }
+    else s.textContent='연결됨 · 대기';
+  }catch(e){ s.textContent='서버 연결 안 됨'; await new Promise(r=>setTimeout(r,2000)); }
+  setTimeout(loop,600);
+}
+onmessage=async(e)=>{
+  const m=e.data.pluginMessage; if(!m||m.type!=='result')return;
+  let png=null, result=m.result;
+  if(result&&result.__png){ let b='';const u=result.__png;for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192)); png=btoa(b); result=Object.assign({},result); delete result.__png; }
+  try{ await fetch(B+'/result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:m.id,ok:m.ok,result,error:m.error,png})}); }catch(e){}
+};
+loop();
+</script>
