@@ -20,7 +20,7 @@ curl -fsSL https://releases.aside.com/install.sh | bash
 터미널 껐다 켜고:
 
 ```bash
-git clone <이 저장소 주소> ~/detail-image-agent
+git clone https://github.com/kyungyoon-ha/detail-image-agent.git ~/detail-image-agent
 ```
 
 1. **Figma 데스크톱 앱** 열고 로그인 → 아무 파일 열기 → 메뉴 **Plugins → Development → Import plugin from manifest…** → `Cmd + Shift + G` → `~/detail-image-agent/bridge/manifest.json` → 열기
